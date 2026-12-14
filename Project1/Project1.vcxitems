@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <ItemsProjectGuid>{088a26ee-94eb-4ee0-8af9-e2c90af2ed9f}</ItemsProjectGuid>
+    <ItemsProjectName>HomeLabsOne.Unified.Drivers.Motion.Tmc5160</ItemsProjectName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(MSBuildThisFileDirectory)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ProjectCapability Include="SourceItemsFromImports" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)..\Reflection.Attributes.cs" />
+    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.cs" />
+    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.cs" />
+    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.DriverConfiguration.cs" />
+    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.Encoder.cs" />
+    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.RampGenerator.cs" />
+    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.MotorDriver.cs" />
+    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.VelocityDependentConfiguratio.cs" />
+  </ItemGroup>
+</Project>
