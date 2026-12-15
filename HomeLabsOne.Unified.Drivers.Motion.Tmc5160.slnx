@@ -1,8 +1,8 @@
 <Solution>
   <Folder Name="/docs/">
+    <File Path="docs/README.md" />
     <File Path="docs/TMC5160-BOB.pdf" />
     <File Path="docs/TMC5160A.pdf" />
-    <File Path="README.md" />
   </Folder>
   <Project Path="../../../../Endpoint/Drivers/Motion/HomeLabsOne.Endpoint.Drivers.Motion.Tmc5160/App/HomeLabsOne.Endpoint.Drivers.Motion.Tmc5160.App.csproj" />
   <Project Path="../../../../Endpoint/Drivers/Motion/HomeLabsOne.Endpoint.Drivers.Motion.Tmc5160/HomeLabsOne.Endpoint.Drivers.Motion.Tmc5160.csproj" />

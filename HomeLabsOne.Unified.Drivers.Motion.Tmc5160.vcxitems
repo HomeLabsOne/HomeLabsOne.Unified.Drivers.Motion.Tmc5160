@@ -15,13 +15,14 @@
     <ProjectCapability Include="SourceItemsFromImports" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="$(MSBuildThisFileDirectory)..\Reflection.Attributes.cs" />
-    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.cs" />
-    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.cs" />
-    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.DriverConfiguration.cs" />
-    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.Encoder.cs" />
-    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.RampGenerator.cs" />
-    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.MotorDriver.cs" />
-    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.VelocityDependentConfiguratio.cs" />
+    <None Include="$(MSBuildThisFileDirectory)Core\Tmc5160.Configuration.cs" />
+    <None Include="$(MSBuildThisFileDirectory)Core\Tmc5160.cs" />
+    <None Include="$(MSBuildThisFileDirectory)Reflection\Reflection.Attributes.cs" />
+    <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.Register.cs" />
+    <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.Register.DriverConfiguration.cs" />
+    <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.Register.Encoder.cs" />
+    <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.Register.MotorDriver.cs" />
+    <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.Register.RampGenerator.cs" />
+    <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.Register.VelocityDependentConfiguratio.cs" />
   </ItemGroup>
 </Project>

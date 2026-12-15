@@ -11,6 +11,7 @@ namespace HomeLabsOne.Unified.Drivers.Motion
 	/// This is not a complete hardware configuration: chopper timing, PWM tuning, motor current
 	/// calculation, hardware compatibility and the safe order of register writes require further work.
 	/// </remarks>
+	[Serializable]
 	public sealed class Tmc5160Configuration
 	{
 		/// <summary>
@@ -136,9 +137,9 @@ namespace HomeLabsOne.Unified.Drivers.Motion
 		/// <remarks>Configure all three settings before calling <see cref="Build"/>.</remarks>
 		public sealed class Builder
 		{
-			private MotorBuilder? motor;
-			private DriverBuilder? driver;
-			private PositioningBuilder? motion;
+			private MotorBuilder motor = null!;
+			private DriverBuilder driver = null!;
+			private PositioningBuilder motion = null!;
 
 			/// <summary>
 			/// Configures the motor using the specified builder.
@@ -148,7 +149,10 @@ namespace HomeLabsOne.Unified.Drivers.Motion
 			/// <exception cref="ArgumentNullException">Thrown when <paramref name="configure"/> is <see langword="null"/>.</exception>
 			public Builder WithMotor( Action<MotorBuilder> configure )
 			{
-				ArgumentNullException.ThrowIfNull( configure );
+				if( configure == null )
+				{
+					throw new ArgumentNullException( nameof( configure ) );
+				}
 
 				var value = new MotorBuilder();
 				
@@ -167,7 +171,8 @@ namespace HomeLabsOne.Unified.Drivers.Motion
 			/// <exception cref="ArgumentNullException">The action is null.</exception>
 			public Builder WithDriver( Action<DriverBuilder> configure )
 			{
-				ArgumentNullException.ThrowIfNull( configure );
+				if( configure == null )
+					throw new ArgumentNullException( nameof( configure ) );
 
 				var value = new DriverBuilder();
 
@@ -186,7 +191,8 @@ namespace HomeLabsOne.Unified.Drivers.Motion
 			/// <exception cref="ArgumentNullException">Thrown when <paramref name="configure"/> is <see langword="null"/>.</exception>
 			public Builder WithMotion( Action<PositioningBuilder> configure )
 			{
-				ArgumentNullException.ThrowIfNull( configure );
+				if( configure == null )
+					throw new ArgumentNullException( nameof( configure ) );
 
 				var value = new PositioningBuilder();
 
@@ -220,10 +226,10 @@ namespace HomeLabsOne.Unified.Drivers.Motion
 		/// between 0 and 15, and global scaler must be 0 or between 32 and 255.</remarks>
 		public sealed class MotorBuilder
 		{
-			private byte? runCurrentScale;
-			private byte? holdCurrentScale;
-			private byte? holdDelay;
-			private byte? globalScaler;
+			private byte runCurrentScale = 0;
+			private byte holdCurrentScale = 0;
+			private byte holdDelay = 0;
+			private byte globalScaler = 0;
 
 			/// <summary>
 			/// Sets the motor's run current scale.
@@ -268,13 +274,13 @@ namespace HomeLabsOne.Unified.Drivers.Motion
 			/// <exception cref="InvalidOperationException">Required settings are missing: run current scale, hold current scale, hold delay, or global scaler.</exception>
 			internal MotorSettings Build()
 			{
-				if( !runCurrentScale.HasValue || 
-					!holdCurrentScale.HasValue || 
-					!holdDelay.HasValue || 
-					!globalScaler.HasValue )
+				if( runCurrentScale == 0 || 
+					holdCurrentScale == 0 || 
+					holdDelay == 0 || 
+					globalScaler == 0 )
 					throw new InvalidOperationException( "Run current, hold current, hold delay and global scaler are required." );
 
-				return new MotorSettings( runCurrentScale.Value, holdCurrentScale.Value, holdDelay.Value, globalScaler.Value );
+				return new MotorSettings( runCurrentScale, holdCurrentScale, holdDelay, globalScaler );
 			}
 		}
 
@@ -286,21 +292,40 @@ namespace HomeLabsOne.Unified.Drivers.Motion
 		public sealed class DriverBuilder
 		{
 			/// <summary>
-			/// Stores the optional chopper mode.
+			/// Stores whether a chopper mode has been configured.
 			/// </summary>
-			private ChopperMode? mode;
+			private bool modeConfigured;
+
+			/// <summary>
+			/// Stores the configured chopper mode.
+			/// </summary>
+			private ChopperMode mode;
 
 			/// <summary>
 			/// Configures the driver to use the spread-cycle chopper mode.
 			/// </summary>
 			/// <returns>The current <see cref="DriverBuilder"/> instance.</returns>
-			public DriverBuilder UseSpreadCycle() { mode = ChopperMode.SpreadCycle; return this; }
+			public DriverBuilder UseSpreadCycle()
+			{ 
+				mode = ChopperMode.SpreadCycle;
+
+				modeConfigured = true; 
+
+				return this;
+			}
 
 			/// <summary>
 			/// Configures the driver to use StealthChop mode.
 			/// </summary>
 			/// <returns>The current builder instance.</returns>
-			public DriverBuilder UseStealthChop() { mode = ChopperMode.StealthChop; return this; }
+			public DriverBuilder UseStealthChop()
+			{ 
+				mode = ChopperMode.StealthChop;
+
+				modeConfigured = true; 
+
+				return this;
+			}
 
 			/// <summary>
 			/// Builds driver settings from the configured chopper mode.
@@ -309,10 +334,10 @@ namespace HomeLabsOne.Unified.Drivers.Motion
 			/// <exception cref="InvalidOperationException">Thrown when no chopper mode is configured.</exception>
 			internal DriverSettings Build()
 			{
-				if( !mode.HasValue ) 
+				if( !modeConfigured )
 					throw new InvalidOperationException( "A chopper mode is required." );
 
-				return new DriverSettings( mode.Value );
+				return new DriverSettings( mode );
 			}
 		}
 
@@ -327,10 +352,10 @@ namespace HomeLabsOne.Unified.Drivers.Motion
 			private uint stopVelocity = 10;
 			private uint transitionVelocity;
 			private ushort firstAcceleration;
-			private ushort? maximumAcceleration;
-			private ushort? maximumDeceleration;
-			private ushort? firstDeceleration;
-			private uint? maximumVelocity;
+			private ushort maximumAcceleration;
+			private ushort maximumDeceleration;
+			private ushort firstDeceleration;
+			private uint maximumVelocity;
 			private ushort zeroWait;
 
 			/// <summary>
@@ -338,7 +363,14 @@ namespace HomeLabsOne.Unified.Drivers.Motion
 			/// </summary>
 			/// <param name="value">The starting velocity, from 0 through 262143.</param>
 			/// <returns>The current builder.</returns>
-			public PositioningBuilder StartVelocity( uint value ) { CheckMaximum( value, 262143, nameof( value ) ); startVelocity = value; return this; }
+			public PositioningBuilder StartVelocity( uint value )
+			{
+				CheckMaximum( value, 262143, nameof( value ) ); 
+				
+				startVelocity = value; 
+				
+				return this;
+			}
 
 			/// <summary>
 			/// Sets the velocity threshold used to stop motion.
@@ -352,49 +384,79 @@ namespace HomeLabsOne.Unified.Drivers.Motion
 			/// </summary>
 			/// <param name="value">The transition velocity, up to 1,048,575.</param>
 			/// <returns>The current <see cref="PositioningBuilder"/> instance.</returns>
-			public PositioningBuilder TransitionVelocity( uint value ) { CheckMaximum( value, 1048575, nameof( value ) ); transitionVelocity = value; return this; }
+			public PositioningBuilder TransitionVelocity( uint value )
+			{
+				CheckMaximum( value, 1048575, nameof( value ) ); 
+				transitionVelocity = value; 
+				return this;
+			}
 
 			/// <summary>
 			/// Sets the first acceleration value.
 			/// </summary>
 			/// <param name="value">The first acceleration value.</param>
 			/// <returns>The current builder.</returns>
-			public PositioningBuilder FirstAcceleration( ushort value ) { firstAcceleration = value; return this; }
+			public PositioningBuilder FirstAcceleration( ushort value )
+			{
+				firstAcceleration = value; 
+				return this; 
+			}
 
 			/// <summary>
 			/// 
 			/// </summary>
 			/// <param name="value"></param>
 			/// <returns></returns>
-			public PositioningBuilder MaximumAcceleration( ushort value ) { maximumAcceleration = value; return this; }
+			public PositioningBuilder MaximumAcceleration( ushort value )
+			{
+				maximumAcceleration = value; 
+				return this; 
+			}
 
 			/// <summary>
 			/// Sets the maximum deceleration for positioning.
 			/// </summary>
 			/// <param name="value">The maximum deceleration.</param>
 			/// <returns>The current positioning builder.</returns>
-			public PositioningBuilder MaximumDeceleration( ushort value ) { maximumDeceleration = value; return this; }
+			public PositioningBuilder MaximumDeceleration( ushort value )
+			{
+				maximumDeceleration = value; 
+				return this; 
+			}
 
 			/// <summary>
 			/// Sets the first deceleration value.
 			/// </summary>
 			/// <param name="value">The first deceleration value.</param>
 			/// <returns>The current positioning builder.</returns>
-			public PositioningBuilder FirstDeceleration( ushort value ) { firstDeceleration = value; return this; }
+			public PositioningBuilder FirstDeceleration( ushort value )
+			{
+				firstDeceleration = value; 
+				return this; 
+			}
 
 			/// <summary>
 			/// Sets the maximum velocity.
 			/// </summary>
 			/// <param name="value">The maximum velocity, from 0 through 8388096.</param>
 			/// <returns>The current positioning builder.</returns>
-			public PositioningBuilder MaximumVelocity( uint value ) { CheckMaximum( value, 8388096, nameof( value ) ); maximumVelocity = value; return this; }
+			public PositioningBuilder MaximumVelocity( uint value )
+			{
+				CheckMaximum( value, 8388096, nameof( value ) ); 
+				maximumVelocity = value; 
+				return this; 
+			}
 
 			/// <summary>
 			/// Sets the zero wait duration.
 			/// </summary>
 			/// <param name="value">The zero wait duration.</param>
 			/// <returns>The current positioning builder.</returns>
-			public PositioningBuilder ZeroWait( ushort value ) { zeroWait = value; return this; }
+			public PositioningBuilder ZeroWait( ushort value )
+			{
+				zeroWait = value; 
+				return this; 
+			}
 
 			/// <summary>
 			/// Builds the positioning settings from the configured velocity, acceleration, deceleration, and wait values.
@@ -403,20 +465,20 @@ namespace HomeLabsOne.Unified.Drivers.Motion
 			/// <exception cref="InvalidOperationException">Required positioning values are missing or a positioning constraint is violated.</exception>
 			internal PositioningSettings Build()
 			{
-				if( !maximumVelocity.HasValue || !maximumAcceleration.HasValue || !maximumDeceleration.HasValue || !firstDeceleration.HasValue )
+				if( maximumVelocity == 0 || maximumAcceleration == 0 || maximumDeceleration == 0 || firstDeceleration == 0 )
 					throw new InvalidOperationException( "Maximum velocity, maximum acceleration, maximum deceleration and first deceleration are required." );
 
-				if( maximumVelocity.Value == 0 || maximumAcceleration.Value == 0 || maximumDeceleration.Value == 0 || firstDeceleration.Value == 0 || stopVelocity == 0 )
+				if( stopVelocity == 0 )
 					throw new InvalidOperationException( "Positioning requires nonzero maximum velocity, acceleration, decelerations and stop velocity." );
 
-				if( stopVelocity < startVelocity || maximumVelocity.Value < startVelocity )
+				if( stopVelocity < startVelocity || maximumVelocity < startVelocity )
 					throw new InvalidOperationException( "Stop velocity and maximum velocity must be at least the start velocity." );
 
 				if( transitionVelocity != 0 && firstAcceleration == 0 )
 					throw new InvalidOperationException( "A nonzero transition velocity requires a nonzero first acceleration." );
 
 				return new PositioningSettings( startVelocity, stopVelocity, transitionVelocity, firstAcceleration,
-					maximumAcceleration.Value, maximumDeceleration.Value, firstDeceleration.Value, maximumVelocity.Value, zeroWait );
+					maximumAcceleration, maximumDeceleration, firstDeceleration, maximumVelocity, zeroWait );
 			}
 		}
 

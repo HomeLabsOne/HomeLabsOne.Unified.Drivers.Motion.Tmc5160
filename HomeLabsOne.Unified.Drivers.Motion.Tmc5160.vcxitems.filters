@@ -12,28 +12,31 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.cs">
-      <Filter>Register</Filter>
-    </None>
-    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.DriverConfiguration.cs">
-      <Filter>Register</Filter>
-    </None>
-    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.cs">
+    <None Include="$(MSBuildThisFileDirectory)Core\Tmc5160.Configuration.cs">
       <Filter>Core</Filter>
     </None>
-    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.RampGenerator.cs">
-      <Filter>Register</Filter>
+    <None Include="$(MSBuildThisFileDirectory)Core\Tmc5160.cs">
+      <Filter>Core</Filter>
     </None>
-    <None Include="$(MSBuildThisFileDirectory)..\Reflection.Attributes.cs">
+    <None Include="$(MSBuildThisFileDirectory)Reflection\Reflection.Attributes.cs">
       <Filter>Reflection</Filter>
     </None>
-    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.MotorDriver.cs">
+    <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.Register.cs">
       <Filter>Register</Filter>
     </None>
-    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.Encoder.cs">
+    <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.Register.DriverConfiguration.cs">
       <Filter>Register</Filter>
     </None>
-    <None Include="$(MSBuildThisFileDirectory)..\Tmc5160.Register.VelocityDependentConfiguratio.cs">
+    <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.Register.Encoder.cs">
+      <Filter>Register</Filter>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.Register.MotorDriver.cs">
+      <Filter>Register</Filter>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.Register.RampGenerator.cs">
+      <Filter>Register</Filter>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.Register.VelocityDependentConfiguratio.cs">
       <Filter>Register</Filter>
     </None>
   </ItemGroup>
