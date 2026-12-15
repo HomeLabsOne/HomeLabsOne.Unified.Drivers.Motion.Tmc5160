@@ -1,6 +1,6 @@
-# HomeLabsOne.Endpoint.Drivers.Motion.Tmc5160
+# HomeLabsOne.Unified.Drivers.Motion.Tmc5160
 
-Endpoint driver for the Trinamic TMC5160 stepper motor driver over SPI.
+Unified driver for the Trinamic TMC5160 stepper motor driver over SPI to use it under full .NET for Endpoint and with TinyCLR.
 
 ## Hardware-independent configuration
 
@@ -10,8 +10,6 @@ configuration or start the motor. The numbers below demonstrate the API only: th
 not safe settings for an arbitrary motor or power stage.
 
 ```csharp
-using HomeLabsOne.Unified.Drivers.Motion;
-
 var configuration = Tmc5160Configuration.Create()
     .WithMotor(motor => motor
         .RunCurrentScale(24)
@@ -47,6 +45,6 @@ StealthChop has standstill/current requirements and requires an automatic tuning
 No register-write sequence or `ApplyConfiguration` API is implemented yet.
 
 
-## Endpoint
+## Unified
 
-Designed for embedded development using .NET and Endpoint 0.5.7.
+Designed for embedded development using .NET and Endpoint and TinyCLR.

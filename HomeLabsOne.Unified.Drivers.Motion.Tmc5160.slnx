@@ -10,5 +10,5 @@
     <Deploy />
   </Project>
   <Project Path="../../../../TinyCLR/Drivers/Motion/HomeLabsOne.TinyCLR.Drivers.Motion.Tmc5160/HomeLabsOne.TinyCLR.Drivers.Motion.Tmc5160.csproj" Id="8fcd622b-15f0-42de-a63c-c76c12d4e8c5" />
-  <Project Path="Project1/Project1.vcxitems" Id="088a26ee-94eb-4ee0-8af9-e2c90af2ed9f" />
+  <Project Path="HomeLabsOne.Unified.Drivers.Motion.Tmc5160.vcxitems" Id="088a26ee-94eb-4ee0-8af9-e2c90af2ed9f" />
 </Solution>
