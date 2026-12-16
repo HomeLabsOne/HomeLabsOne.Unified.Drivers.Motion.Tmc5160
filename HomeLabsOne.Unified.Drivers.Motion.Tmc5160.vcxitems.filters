@@ -15,9 +15,6 @@
     <None Include="$(MSBuildThisFileDirectory)Core\Tmc5160.Configuration.cs">
       <Filter>Core</Filter>
     </None>
-    <None Include="$(MSBuildThisFileDirectory)Core\Tmc5160.cs">
-      <Filter>Core</Filter>
-    </None>
     <None Include="$(MSBuildThisFileDirectory)Reflection\Reflection.Attributes.cs">
       <Filter>Reflection</Filter>
     </None>
@@ -37,6 +34,9 @@
       <Filter>Register</Filter>
     </None>
     <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.Register.VelocityDependentConfiguratio.cs">
+      <Filter>Register</Filter>
+    </None>
+    <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.ITransport.cs">
       <Filter>Register</Filter>
     </None>
   </ItemGroup>

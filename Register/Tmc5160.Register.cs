@@ -4,6 +4,73 @@
 	{
 		public static partial class Register
 		{
+			/// <summary>Typed read access to a register; raw access remains available through ITransport.</summary>
+			public class Readable<T>
+			{
+				private readonly System.Func<uint, T> decode;
+				internal Readable( byte address, System.Func<uint, T> decode ) { Address = address; this.decode = decode; }
+				public byte Address { get; }
+				public T Read( ITransport transport )
+				{
+					if( transport == null ) throw new System.ArgumentNullException( nameof( transport ) );
+					return decode( transport.ReadRegister( Address ) );
+				}
+			}
+
+			/// <summary>Typed write access; the caller selects native or verified write semantics.</summary>
+			public class Writable<T>
+			{
+				private readonly System.Func<T, uint> encode;
+				internal Writable( byte address, System.Func<T, uint> encode ) { Address = address; this.encode = encode; }
+				public byte Address { get; }
+				public void Write( System.Action<byte, uint> write, T value )
+				{
+					if( write == null ) throw new System.ArgumentNullException( nameof( write ) );
+					if( value is null ) throw new System.ArgumentNullException( nameof( value ) );
+					write( Address, encode( value ) );
+				}
+			}
+
+			public sealed class ReadWritable<T> : Readable<T>
+			{
+				private readonly Writable<T> writer;
+				internal ReadWritable( byte address, System.Func<uint, T> decode, System.Func<T, uint> encode ) : base( address, decode )
+				{
+					writer = new Writable<T>( address, encode );
+				}
+				public void Write( System.Action<byte, uint> write, T value ) => writer.Write( write, value );
+			}
+
+			/// <summary>Descriptors for the configuration, motion and diagnostic registers.</summary>
+			public static class Typed
+			{
+				public static readonly ReadWritable<GlobalConfiguration> GlobalConfiguration = new( 0x00, Register.GlobalConfiguration.FromRegister, x => x.ToRegister() );
+				public static readonly Readable<GlobalStatus> GlobalStatus = new( 0x01, Register.GlobalStatus.FromRegister );
+				public static readonly Readable<InputState> Input = new( 0x04, InputState.FromRegister );
+				public static readonly Writable<GlobalCurrentScaler> GlobalScaler = new( 0x0b, x => x.ToRegister() );
+				public static readonly Writable<MotorCurrentConfiguration> MotorCurrent = new( 0x10, x => x.ToRegister() );
+				public static readonly Writable<PowerDownDelay> PowerDown = new( 0x11, x => x.ToRegister() );
+				public static readonly ReadWritable<RampMode> RampMode = new( 0x20, Register.RampMode.FromRegister, x => x.ToRegister() );
+				public static readonly ReadWritable<RampActualPosition> ActualPosition = new( 0x21, RampActualPosition.FromRegister, x => x.ToRegister() );
+				public static readonly Readable<RampActualVelocity> ActualVelocity = new( 0x22, RampActualVelocity.FromRegister );
+				public static readonly Writable<RampStartVelocity> StartVelocity = new( 0x23, x => x.ToRegister() );
+				public static readonly Writable<RampFirstAcceleration> FirstAcceleration = new( 0x24, x => x.ToRegister() );
+				public static readonly Writable<RampTransitionVelocity> TransitionVelocity = new( 0x25, x => x.ToRegister() );
+				public static readonly Writable<RampMaximumAcceleration> MaximumAcceleration = new( 0x26, x => x.ToRegister() );
+				public static readonly Writable<RampMaximumVelocity> MaximumVelocity = new( 0x27, x => x.ToRegister() );
+				public static readonly Writable<RampMaximumDeceleration> MaximumDeceleration = new( 0x28, x => x.ToRegister() );
+				public static readonly Writable<RampFirstDeceleration> FirstDeceleration = new( 0x2a, x => x.ToRegister() );
+				public static readonly Writable<RampStopVelocity> StopVelocity = new( 0x2b, x => x.ToRegister() );
+				public static readonly Writable<RampZeroWait> ZeroWait = new( 0x2c, x => x.ToRegister() );
+				public static readonly ReadWritable<RampTargetPosition> TargetPosition = new( 0x2d, RampTargetPosition.FromRegister, x => x.ToRegister() );
+				public static readonly ReadWritable<RampSwitchMode> SwitchMode = new( 0x34, RampSwitchMode.FromRegister, x => x.ToRegister() );
+				public static readonly Readable<RampStatus> RampStatus = new( 0x35, Register.RampStatus.FromRegister );
+				public static readonly ReadWritable<ChopperConfiguration> Chopper = new( 0x6c, ChopperConfiguration.FromRegister, x => x.ToRegister() );
+				public static readonly Writable<CoolStepConfiguration> CoolStep = new( 0x6d, x => x.ToRegister() );
+				public static readonly Readable<MotorDriverStatus> DriverStatus = new( 0x6f, MotorDriverStatus.FromRegister );
+				public static readonly Writable<PwmConfiguration> Pwm = new( 0x70, x => x.ToRegister() );
+			}
+
 			public enum GlobalConfigurationFlags
 			{
 				/// <summary>

@@ -16,8 +16,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="$(MSBuildThisFileDirectory)Core\Tmc5160.Configuration.cs" />
-    <None Include="$(MSBuildThisFileDirectory)Core\Tmc5160.cs" />
     <None Include="$(MSBuildThisFileDirectory)Reflection\Reflection.Attributes.cs" />
+    <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.ITransport.cs" />
     <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.Register.cs" />
     <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.Register.DriverConfiguration.cs" />
     <None Include="$(MSBuildThisFileDirectory)Register\Tmc5160.Register.Encoder.cs" />
